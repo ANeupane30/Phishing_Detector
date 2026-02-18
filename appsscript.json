@@ -1,0 +1,42 @@
+{
+  "timeZone": "Australia/Melbourne",
+  "runtimeVersion": "V8",
+  "oauthScopes": [
+    "https://www.googleapis.com/auth/gmail.readonly",
+    "https://www.googleapis.com/auth/gmail.modify",
+    "https://www.googleapis.com/auth/script.external_request",
+    "https://www.googleapis.com/auth/gmail.addons.execute",
+    "https://www.googleapis.com/auth/script.scriptapp"
+  ],
+  "addOns": {
+    "common": {
+      "name": "Phishing Detector",
+      "logoUrl": "https://i.imgur.com/H1yRZhz.png",
+      "layoutProperties": {
+        "primaryColor": "#1976d2"
+      }
+    },
+    "gmail": {
+      "name": "Phishing Detector",
+      "logoUrl": "https://i.imgur.com/H1yRZhz.png",
+      "contextualTriggers": [
+        {
+          "unconditional": {},
+          "onTriggerFunction": "onGmailMessageOpen"
+        }
+      ],
+      "primaryColor": "#1976d2",
+      "homepageTrigger": {
+        "runFunction": "buildHomePage"
+      }
+    }
+  },
+  "urlFetchWhitelist": [
+    "https://apis.google.com/",
+    "https://www.googleapis.com/",
+    "https://phishing-detector-26526445448.australia-southeast2.run.app/"
+  ],
+  "dependencies": {
+    "enabledAdvancedServices": []
+  }
+}
